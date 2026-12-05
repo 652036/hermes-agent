@@ -35,7 +35,7 @@ def _parse_feed(xml_bytes: bytes):
     Handles both RSS 2.0 ``<item>`` and Atom ``<entry>``.
     """
     try:
-        root = ET.fromstring(xml_bytes)
+        root = ET.fromstring(xml_bytes)  # noqa: S314 -- skill script runs on the user's own Python, where defusedxml may be absent; ElementTree never fetches external entities
     except ET.ParseError as e:
         print(f"watch_rss: invalid XML: {e}", file=sys.stderr)
         sys.exit(2)

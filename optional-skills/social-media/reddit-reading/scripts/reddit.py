@@ -158,7 +158,7 @@ def api_thread(token: str, sub: str, post_id: str, limit: int) -> dict:
 
 def _entries(url: str) -> list[dict]:
     data, _ = _get(url)
-    root = ET.fromstring(data)
+    root = ET.fromstring(data)  # noqa: S314 -- skill script runs on the user's own Python, where defusedxml may be absent; ElementTree never fetches external entities
     out = []
     for e in root.findall("a:entry", ATOM):
         link = e.find("a:link", ATOM)

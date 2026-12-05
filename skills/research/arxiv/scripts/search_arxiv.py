@@ -47,7 +47,7 @@ def search(query=None, author=None, category=None, ids=None, max_results=5, sort
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = resp.read()
     
-    root = ET.fromstring(data)
+    root = ET.fromstring(data)  # noqa: S314 -- skill script runs on the user's own Python, where defusedxml may be absent; ElementTree never fetches external entities
     entries = root.findall('a:entry', NS)
     
     if not entries:

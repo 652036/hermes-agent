@@ -88,7 +88,7 @@ def _atom_link(entry) -> str | None:
 
 
 def parse_xml(data: bytes) -> dict:
-    root = ET.fromstring(data)
+    root = ET.fromstring(data)  # noqa: S314 -- skill script runs on the user's own Python, where defusedxml may be absent; ElementTree never fetches external entities
     tag = root.tag.rsplit("}", 1)[-1].lower()
     if tag == "feed":  # Atom
         title = strip_html(_text(root, "atom:title"))
