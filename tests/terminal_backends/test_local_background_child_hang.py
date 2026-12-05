@@ -19,7 +19,7 @@ from terminal_backends.local import LocalEnvironment
 
 
 def _pkill(pattern: str) -> None:
-    subprocess.run(f"pkill -9 -f {pattern!r} 2>/dev/null", shell=True, check=False)
+    subprocess.run(["pkill", "-9", "-f", pattern], stderr=subprocess.DEVNULL, check=False)
 
 
 @pytest.fixture
